@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arthur Gislon Leonida</title>
+  <meta name="description" content="Arthur Gislon Leonida: computer vision, text-driven 3D editing with diffusion models, and LLM-agent systems. AI Engineer Intern at Upstart13, open to computer vision, AI and research engineering roles.">
+  <meta name="author" content="Arthur Gislon Leonida">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arthur Gislon Leonida">
+  <meta property="og:description" content="Computer vision, 3D editing with diffusion models, and LLM-agent systems.">
+  <meta property="og:image" content="https://arthurgleonida.github.io/images/og.jpg">
+  <meta property="og:url" content="https://arthurgleonida.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="preload" as="image" href="images/edits/trooper/ours.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Arthur Gislon Leonida</a>
+    <a href="#research">Research</a>
+    <a href="#work">Work</a>
+    <a href="#path">Path</a>
+    <a href="#about">About</a>
+    <a href="cv.pdf">CV</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="wrap hero">
+    <div>
+      <div class="who">
+        <img class="avatar" src="images/arthur.jpg" width="64" height="64" alt="Arthur Gislon Leonida">
+      </div>
+      <h1>Arthur Gislon Leonida</h1>
+      <p class="lede">I build computer vision and LLM-agent systems, and I research how to edit 3D scenes with diffusion models without touching what the instruction never mentioned.</p>
+
+      <dl class="status">
+        <div><dt>Now</dt><dd>AI Engineer Intern at Upstart13, remote</dd></div>
+        <div><dt>Open to</dt><dd>Computer vision, AI and research engineering roles, remote or with relocation</dd></div>
+        <div><dt>Based in</dt><dd>Florian&oacute;polis, Brazil</dd></div>
+      </dl>
+
+      <div class="actions">
+        <a class="btn primary js-email" href="#contact" data-user="arthurleonida" data-domain="gmail.com">Email me</a>
+        <a class="btn" href="cv.pdf">Download CV</a>
+        <a class="plain" href="https://github.com/ArthurgLeonida">GitHub</a>
+        <a class="plain" href="https://www.linkedin.com/in/arthurleonida/">LinkedIn</a>
+      </div>
+    </div>
+
+    <figure class="viewer" id="viewer">
+      <p class="prompt" aria-live="polite"><q id="prompt">Turn him into a Storm Trooper</q></p>
+      <div class="stage" id="stage">
+        <div class="frame" id="frame" style="--pos: 50%; width: 288px; height: 460px;">
+          <img id="img-after" src="images/edits/trooper/ours.jpg" width="320" height="512"
+               alt="Render of the 3D scene after the edit: Turn him into a Storm Trooper">
+          <img id="img-before" class="before" src="images/edits/trooper/source.jpg" width="320" height="512"
+               alt="Render of the original 3D scene">
+          <span class="tag tag-left" id="tag-left">Source</span>
+          <span class="tag tag-right">Ours</span>
+          <div class="divider" aria-hidden="true"><span class="knob"></span></div>
+          <input type="range" id="slider" min="0" max="100" value="50" step="1"
+                 aria-label="Comparison position: drag left to see more of our edit, right to see more of the original">
+        </div>
+      </div>
+
+      <div class="viewer-controls">
+        <div class="chips" role="group" aria-label="Choose an edit">
+          <button class="chip" type="button" aria-pressed="true" data-id="trooper" data-w="320" data-h="512" data-prompt="Turn him into a Storm Trooper">Storm Trooper</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="clown" data-w="320" data-h="512" data-prompt="Turn him into a clown">Clown</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="helmet" data-w="320" data-h="512" data-prompt="Put a knight&rsquo;s helmet on him">Knight&rsquo;s helmet</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="batman" data-w="512" data-h="380" data-prompt="Turn him into a Batman">Batman</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="joker" data-w="512" data-h="380" data-prompt="Turn him into a Joker">Joker</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="elf" data-w="497" data-h="369" data-prompt="Turn him into the Tolkien Elf">Tolkien elf</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="skull" data-w="497" data-h="369" data-prompt="Turn his face into a skull">Skull</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="panda" data-w="497" data-h="369" data-prompt="Turn the bear statue into a panda">Panda</button>
+          <button class="chip" type="button" aria-pressed="false" data-id="cake" data-w="473" data-h="266" data-prompt="Make it chocolate cake">Chocolate cake</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Compare our edit with">
+          Compare with
+          <button type="button" role="radio" aria-checked="true" data-mode="source">Source</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="baseline">DreamCatalyst</button>
+        </div>
+      </div>
+      <figcaption>Renders of edited 3D scenes, one configuration for every scene. Drag across the image. Try the cake against DreamCatalyst and watch the grass.</figcaption>
+    </figure>
+  </header>
+
+  <!-- ===================== RESEARCH ===================== -->
+  <section class="section" id="research" aria-labelledby="research-h">
+    <div class="wrap">
+      <h2 id="research-h">Research</h2>
+
+      <article class="paper">
+        <div class="paper-head">
+          <h3>Adaptive Guidance and Spatial Localization for Text-Driven Editing of Neural Radiance Fields</h3>
+          <p class="byline"><strong>A. G. Leonida</strong>, L. O. Seman and S. F. Stefenon. Manuscript under review at <em>IEEE Access</em>, 2026. Started as my B.Sc. thesis at UFSC.</p>
+          <p class="lead">Text-driven 3D editing distils a 2D diffusion edit into a NeRF, and the edit tends to leak into everything the instruction never mentions. I read where to edit, and what to protect, from the diffusion model itself, with one configuration for every scene.</p>
+        </div>
+
+        <ol class="steps" aria-label="How the edit mask is built">
+          <li>
+            <img src="images/method/render.jpg" width="192" height="306" loading="lazy" alt="Render of the scene partway through the Storm Trooper edit, from one training view.">
+            <h4>The current render</h4>
+            <p>The 3D scene mid-edit, seen from one training view.</p>
+          </li>
+          <li>
+            <img src="images/method/contrast.png" width="192" height="306" loading="lazy" alt="Instruction contrast map: bright over the person, dark over the wall and floor.">
+            <h4>Instruction contrast</h4>
+            <p>Where the instruction changes the diffusion model&rsquo;s prediction.</p>
+          </li>
+          <li>
+            <img src="images/method/attention.png" width="192" height="306" loading="lazy" alt="Cross-attention map: a smooth bright blob over the person.">
+            <h4>Cross-attention</h4>
+            <p>Where the words point. It sharpens the mask but cannot veto what the contrast clearly asks for: attention alone left out the hands.</p>
+          </li>
+          <li>
+            <img src="images/method/edit.png" width="192" height="306" loading="lazy" alt="Final edit mask: the person is bright, the background stays dark.">
+            <h4>Edit mask</h4>
+            <p>The edit acts here, while a second mask read from the source image protects everything else.</p>
+          </li>
+        </ol>
+
+        <div class="results">
+          <figure class="leak">
+            <div class="triptych">
+              <div><img src="images/edits/cake/source.jpg" width="473" height="266" loading="lazy" alt="Original scene: red velvet cake on a plate, on grass."><span>Source</span></div>
+              <div><img src="images/edits/cake/baseline.jpg" width="473" height="266" loading="lazy" alt="DreamCatalyst: chocolate cake, but the grass around the plate turns dark."><span>DreamCatalyst</span></div>
+              <div><img src="images/edits/cake/ours.jpg" width="473" height="266" loading="lazy" alt="Ours: chocolate cake, and the grass keeps its colour."><span>Ours</span></div>
+            </div>
+            <figcaption>&ldquo;Make it chocolate cake&rdquo;: the baseline also darkens the grass. Ours changes the cake and leaves the rest alone.</figcaption>
+          </figure>
+
+          <div class="metrics">
+            <h4>Against DreamCatalyst</h4>
+            <p class="sub">12 edits on 6 scenes, 3 runs each</p>
+            <dl>
+              <div class="good"><dt>SSIM <small>higher is better</small></dt><dd><span class="was">0.825</span> &rarr; <span class="now">0.860</span><span class="verdict">Better</span></dd></div>
+              <div class="good"><dt>LPIPS <small>lower is better</small></dt><dd><span class="was">0.279</span> &rarr; <span class="now">0.233</span><span class="verdict">Better</span></dd></div>
+              <div class="good"><dt>Background PSNR <small>higher is better</small></dt><dd><span class="now">+3.7 dB</span><span class="verdict">Better</span></dd></div>
+              <div class="good"><dt>Change outside the edit <small>lower is better</small></dt><dd><span class="now">&minus;41%</span><span class="verdict">Better</span></dd></div>
+              <div class="same"><dt>Editability (CLIP) <small>should stay level</small></dt><dd><span class="was">0.143</span> &rarr; <span class="now">0.147</span><span class="verdict">Unchanged</span></dd></div>
+            </dl>
+            <p class="foot">SSIM, LPIPS and background LPIPS improved on all 12 edits, beyond run-to-run variation.</p>
+          </div>
+        </div>
+
+        <details class="honest">
+          <summary>What did not work, and what is still open</summary>
+          <ul>
+            <li>Inside the edit region, editability fell on 2 of the 12 edits (clown and cake), where the baseline changes the region more.</li>
+            <li>I spent months on a 3D voxel cache to make the masks agree across views. Every metric moved less than the run-to-run spread, so I report it as a null result. My takeaway: the edit should probably live in a representation that is 3D from the start.</li>
+            <li>The submitted manuscript reports an earlier 9-edit evaluation; the 12-edit numbers on this page came after submission.</li>
+          </ul>
+        </details>
+
+        <ul class="links">
+          <li><a href="https://github.com/ArthurgLeonida/DreamCatalyst-PFC">Code</a></li>
+          <li><a href="https://github.com/ArthurgLeonida/DreamCatalyst-PFC/blob/main/research_summary.pdf">Research summary (PDF)</a></li>
+          <li><a href="https://repositorio.ufsc.br/handle/123456789/274288">Thesis, in Portuguese</a></li>
+          <li><a href="https://www.linkedin.com/posts/arthurleonida_3dvision-diffusionmodels-nerf-ugcPost-7504460127148687360-aqZG/">15-minute talk (earlier results)</a></li>
+          <li><a href="images/teaser.jpg">Full results figure</a></li>
+        </ul>
+      </article>
+
+      <article class="side-research">
+        <svg viewBox="0 0 360 200" role="img" aria-labelledby="fb-title">
+          <title id="fb-title">Classifier-free guidance drawn as a feedback loop: the guidance error is measured at each sampling step, a controller corrects the guidance, and the corrected guidance drives the next denoising step.</title>
+          <defs>
+            <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+          </defs>
+          <rect class="dg-panel" width="360" height="200" rx="16"/>
+          <rect class="dg-key" x="24" y="40" width="124" height="48" rx="9"/>
+          <text class="dg-text" x="86" y="60" text-anchor="middle">Controller</text>
+          <text class="dg-sub" x="86" y="77" text-anchor="middle">guidance correction</text>
+          <rect class="dg-box" x="212" y="40" width="124" height="48" rx="9"/>
+          <text class="dg-text" x="274" y="60" text-anchor="middle">Denoising step</text>
+          <text class="dg-sub" x="274" y="77" text-anchor="middle">x&#8348; &#8594; x&#8348;&#8331;&#8321;</text>
+          <rect class="dg-box" x="118" y="132" width="124" height="48" rx="9"/>
+          <text class="dg-text" x="180" y="152" text-anchor="middle">Measured error</text>
+          <text class="dg-sub" x="180" y="169" text-anchor="middle">cond. &#8722; uncond.</text>
+          <line class="dg-line" x1="148" y1="64" x2="209" y2="64" marker-end="url(#ah1)"/>
+          <path class="dg-line" d="M274 88 V156 H245" marker-end="url(#ah1)"/>
+          <path class="dg-line" d="M118 156 H86 V91" marker-end="url(#ah1)"/>
+        </svg>
+        <div class="body">
+          <h3>Diffusion guidance as feedback control</h3>
+          <p class="byline">Independent research, since September 2026</p>
+          <p>Coming from control engineering, I read classifier-free guidance as a feedback law, which is exactly what CFG-Ctrl (Wang et al., 2026) does. I reimplemented it and studied a failure mode of its discrete controller: late in sampling, the stored correction can dominate the measured error and keep the guidance oscillating.</p>
+          <p>My memoryless alternatives, tested in paired SD3.5-Large runs (64 COCO prompts, matched seeds, 95% confidence intervals), do not beat the original controller yet, and I report it that way.</p>
+          <ul class="links"><li><a href="https://github.com/ArthurgLeonida/ClosedLoopGuidance">Code and protocol</a></li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== WORK ===================== -->
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">Engineering work</h2>
+
+      <article class="job job-upstart">
+        <div>
+          <h3>LLM agents and forecasting at Upstart13</h3>
+          <p class="byline">AI Engineer Intern, working remotely for a US company. January 2026 to now.</p>
+          <ul class="facts">
+            <li>Designed a multi-agent architecture in which an orchestrator routes questions over sensitive company data to agents for accounts receivable, finance and HR, using Azure OpenAI.</li>
+            <li>Took ownership of the company&rsquo;s Microsoft Teams AI assistant and moved its tools to the Model Context Protocol, writing custom FastMCP servers where none existed.</li>
+            <li>Governed revenue and COGS forecasts with MLflow: rolling-origin backtests and 80% prediction intervals, monitored as real outcomes arrive.</li>
+            <li>Built a Microsoft Fabric data platform whose customer P&amp;L ties to QuickBooks to the cent over 36 months.</li>
+          </ul>
+          <p class="small">Every production change ships with offline tests, a rollback plan and live verification.</p>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 520 300" role="img" aria-labelledby="ag-title">
+            <title id="ag-title">Top: the multi-agent design, where a question goes to an orchestrator that routes it to accounts receivable, finance or HR agents working over governed data in Microsoft Fabric. Bottom: the Teams AI assistant, which calls BambooHR, AWS, Azure, Jira and Confluence through the Model Context Protocol.</title>
+            <defs>
+              <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="dg-head" d="M0 0 L10 5 L0 10 z"/>
+              </marker>
+            </defs>
+            <text class="dg-label" x="10" y="16">Multi-agent design</text>
+            <rect class="dg-box" x="10" y="72" width="80" height="34" rx="8"/>
+            <text class="dg-text" x="50" y="93" text-anchor="middle">Question</text>
+            <rect class="dg-key" x="112" y="72" width="104" height="34" rx="8"/>
+            <text class="dg-text" x="164" y="93" text-anchor="middle">Orchestrator</text>
+            <rect class="dg-box" x="244" y="32" width="126" height="30" rx="8"/>
+            <text class="dg-text" x="307" y="51" text-anchor="middle">Accounts receivable</text>
+            <rect class="dg-box" x="244" y="74" width="126" height="30" rx="8"/>
+            <text class="dg-text" x="307" y="93" text-anchor="middle">Finance</text>
+            <rect class="dg-box" x="244" y="116" width="126" height="30" rx="8"/>
+            <text class="dg-text" x="307" y="135" text-anchor="middle">HR</text>
+            <rect class="dg-box" x="396" y="64" width="116" height="50" rx="8"/>
+            <text class="dg-text" x="454" y="86" text-anchor="middle">Microsoft Fabric</text>
+            <text class="dg-sub" x="454" y="102" text-anchor="middle">governed KPI model</text>
+            <line class="dg-line" x1="90" y1="89" x2="109" y2="89" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="216" y1="89" x2="241" y2="48" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="216" y1="89" x2="241" y2="89" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="216" y1="89" x2="241" y2="130" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="370" y1="47" x2="393" y2="79" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="370" y1="89" x2="393" y2="89" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="370" y1="131" x2="393" y2="99" marker-end="url(#ah2)"/>
+
+            <line class="dg-rule" x1="10" y1="166" x2="510" y2="166"/>
+
+            <text class="dg-label" x="10" y="190">Teams AI assistant</text>
+            <rect class="dg-box" x="10" y="222" width="80" height="34" rx="8"/>
+            <text class="dg-text" x="50" y="243" text-anchor="middle">Teams chat</text>
+            <rect class="dg-key" x="112" y="222" width="104" height="34" rx="8"/>
+            <text class="dg-text" x="164" y="243" text-anchor="middle">Assistant</text>
+            <rect class="dg-box" x="244" y="222" width="62" height="34" rx="8"/>
+            <text class="dg-text" x="275" y="243" text-anchor="middle">MCP</text>
+            <rect class="dg-box" x="334" y="194" width="110" height="18" rx="6"/>
+            <text class="dg-sub" x="389" y="207" text-anchor="middle">BambooHR</text>
+            <rect class="dg-box" x="334" y="215" width="110" height="18" rx="6"/>
+            <text class="dg-sub" x="389" y="228" text-anchor="middle">AWS</text>
+            <rect class="dg-box" x="334" y="236" width="110" height="18" rx="6"/>
+            <text class="dg-sub" x="389" y="249" text-anchor="middle">Azure</text>
+            <rect class="dg-box" x="334" y="257" width="110" height="18" rx="6"/>
+            <text class="dg-sub" x="389" y="270" text-anchor="middle">Jira</text>
+            <rect class="dg-box" x="334" y="278" width="110" height="18" rx="6"/>
+            <text class="dg-sub" x="389" y="291" text-anchor="middle">Confluence</text>
+            <line class="dg-line" x1="90" y1="239" x2="109" y2="239" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="216" y1="239" x2="241" y2="239" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="306" y1="239" x2="331" y2="203" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="306" y1="239" x2="331" y2="224" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="306" y1="239" x2="331" y2="245" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="306" y1="239" x2="331" y2="266" marker-end="url(#ah2)"/>
+            <line class="dg-line" x1="306" y1="239" x2="331" y2="287" marker-end="url(#ah2)"/>
+          </svg>
+          <figcaption>Top: the multi-agent architecture I designed. Bottom: the Teams assistant I took over, now calling its tools through MCP.</figcaption>
+        </figure>
+      </article>
+
+      <article class="job job-rt">
+        <figure>
+          <img src="images/breast_ct.png" width="586" height="329" loading="lazy"
+               alt="Axial chest CT slice with the breast tissue segmentation overlaid in green.">
+          <figcaption>Image from the article, shared with RT Medical Systems&rsquo; permission.</figcaption>
+        </figure>
+        <div>
+          <h3>Breast CT segmentation at RT Medical Systems</h3>
+          <p class="byline">AI Intern in Florian&oacute;polis, August to December 2025.</p>
+          <p>With another intern, I trained and evaluated volumetric breast segmentation on CT with nnU-Net and MONAI, reaching a Dice score above 0.91, then helped integrate it into an OHIF viewer.</p>
+          <ol class="flow" aria-label="Deployment path">
+            <li><span>DICOM and NIfTI scans</span></li>
+            <li><span>nnU-Net and MONAI</span></li>
+            <li><span>Docker, PostgreSQL, MinIO</span></li>
+            <li><span>OHIF viewer</span></li>
+          </ol>
+          <ul class="links"><li><a href="https://www.linkedin.com/pulse/from-nnu-net-ohif-practical-guide-deploying-medical-ai-arthur-leonida-obiqe/">Read the deployment guide</a></li></ul>
+        </div>
+      </article>
+
+      <div class="pair">
+        <article>
+          <h3>paperscout</h3>
+          <p class="byline">Open source, 2026</p>
+          <p>A research reading assistant built for Claude Code. It finds papers through the arXiv, Semantic Scholar and OpenAlex APIs, explains why each one matters to your project, and proposes what to read first and how deeply. A Claude judge subagent and computed criteria give each paper a score from 1 to 100, and an evaluation harness checks the rankings against my own labels.</p>
+          <p class="cmds" aria-label="Commands"><code>/discover</code> <code>/recent</code> <code>/trends</code> <code>/authors</code> <code>/rank</code> <code>/reading-plan</code></p>
+          <ul class="links"><li><a href="https://github.com/ArthurgLeonida/paperscout">Code</a></li></ul>
+        </article>
+        <article>
+          <h3>Compressing DistilBERT</h3>
+          <p class="byline">Graduate course project, UFSC, 2025</p>
+          <p>My first larger AI project. I fine-tuned DistilBERT for question answering on SQuAD v2.0 and compared post-training quantization, quantization-aware training and pruning on answer quality, size and throughput. Post-training quantization made the model 48% smaller for 6.78 F1 points.</p>
+          <ul class="links">
+            <li><a href="https://github.com/ArthurgLeonida/AI_QuantizationAndPruning/releases/download/v4.0/QuantizationAndPruning_Paper.pdf">Report</a></li>
+            <li><a href="https://github.com/ArthurgLeonida/AI_QuantizationAndPruning">Code</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PATH ===================== -->
+  <section class="section" id="path" aria-labelledby="path-h">
+    <div class="wrap">
+      <h2 id="path-h">Path</h2>
+      <ol class="timeline">
+        <li>
+          <time datetime="2017">2017</time>
+          <div class="ev"><p>High school with an electronics technical track at IFSC (8.51/10). In 2021 I worked as an electronics technician, helping maintain and produce veterinary equipment.</p></div>
+        </li>
+        <li>
+          <time datetime="2022">2022</time>
+          <div class="ev"><p>Started Control and Automation Engineering at the Federal University of Santa Catarina (UFSC).</p></div>
+        </li>
+        <li>
+          <time datetime="2024">2024</time>
+          <div class="ev"><p>Spent the year-end holidays on a machine learning bootcamp. Then I asked professors to let me take their graduate courses as an undergraduate: five courses, 9.6/10 average.</p></div>
+        </li>
+        <li>
+          <time datetime="2025">2025</time>
+          <div class="ev"><p>Medical imaging internship at RT Medical Systems, segmenting breast CT.</p></div>
+        </li>
+        <li>
+          <time datetime="2026">2026</time>
+          <div class="ev">
+            <p>January: joined Upstart13 and started my thesis research on 3D editing.</p>
+            <p>August: graduated one semester early, with an 8.39/10 average and a 9.5/10 thesis.</p>
+            <p>September: started researching diffusion guidance as feedback control.</p>
+            <p>November: submitted the manuscript to <em>IEEE Access</em> and extended the evaluation to 12 edits.</p>
+          </div>
+        </li>
+      </ol>
+
+      <dl class="toolbox" aria-label="Tools">
+        <div><dt>Vision and 3D</dt><dd>PyTorch, nnU-Net, MONAI, OpenCV, YOLO, NeRF and 3D Gaussian Splatting (Nerfstudio), COLMAP</dd></div>
+        <div><dt>Generative models</dt><dd>diffusers, InstructPix2Pix, score distillation, Stable Diffusion 3.5, classifier-free guidance</dd></div>
+        <div><dt>Agents and LLMs</dt><dd>Azure OpenAI, Claude and OpenAI APIs, Model Context Protocol (FastMCP), Fabric Data Agent, Claude Code</dd></div>
+        <div><dt>Data and MLOps</dt><dd>MLflow, Weights &amp; Biases, Docker, FastAPI, PySpark, Delta Lake, Microsoft Fabric, Azure, AWS, Git, CI</dd></div>
+        <div><dt>Evaluation</dt><dd>Repeated runs with confidence intervals; SSIM, LPIPS, CLIP, PickScore, Dice; rolling-origin backtests</dd></div>
+        <div><dt>Languages</dt><dd>Portuguese (native), English (TOEFL iBT 5.0/6.0)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap about">
+      <div class="body">
+        <h2 id="about-h">About</h2>
+        <p>I chose Control and Automation Engineering because my father, an electronics engineer, told me it was the hardest program at the university. Halfway through, I grew overconfident and did badly on the easiest exam of Hydraulic and Pneumatic Drives. I studied as I never had before, earned the top grade on the hardest exam, and the classmates I helped passed too.</p>
+        <p>Since then I keep working on a problem until I understand it, and I report what I find even when it is not what I wanted. I like competing, in sports and in esports, but the rival I take seriously is my own previous best.</p>
+      </div>
+      <figure class="turn">
+        <div class="nums"><s>7.54</s> 8.80</div>
+        <div class="bar" aria-hidden="true"></div>
+        <figcaption>My semester average, the semester of that exam and the one after</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>Email: <span class="js-email-text">arthurleonida [at] gmail [dot] com</span></span>
+    <span>Florian&oacute;polis, Brazil. Updated December 2026.</span>
+  </div>
+</footer>
+
+<script>
+  // Build the email address at runtime so it is not sitting in the HTML for scrapers.
+  document.querySelectorAll('.js-email').forEach(function (a) {
+    a.href = 'mailto:' + a.dataset.user + '@' + a.dataset.domain;
+  });
+  document.querySelectorAll('.js-email-text').forEach(function (s) {
+    var e = ['arthurleonida', 'gmail.com'].join('@');
+    var a = document.createElement('a');
+    a.href = 'mailto:' + e; a.textContent = e;
+    s.replaceWith(a);
+  });
+
+  // The edit viewer.
+  (function () {
+    var stage = document.getElementById('stage');
+    var frame = document.getElementById('frame');
+    var after = document.getElementById('img-after');
+    var before = document.getElementById('img-before');
+    var slider = document.getElementById('slider');
+    var prompt = document.getElementById('prompt');
+    var tagLeft = document.getElementById('tag-left');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var modes = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+    var cur = chips[0].dataset;
+    var mode = 'source';
+    var userMoved = false;
+
+    function setPos(v) { frame.style.setProperty('--pos', v + '%'); slider.value = Math.round(v); }
+
+    function fit() {
+      var W = stage.clientWidth, H = stage.clientHeight, r = cur.w / cur.h;
+      var w = W, h = W / r;
+      if (h > H) { h = H; w = H * r; }
+      frame.style.width = Math.round(w) + 'px';
+      frame.style.height = Math.round(h) + 'px';
+    }
+
+    function src(id, role) { return 'images/edits/' + id + '/' + role + '.jpg'; }
+
+    function show() {
+      after.src = src(cur.id, 'ours');
+      before.src = src(cur.id, mode);
+      after.alt = 'Render of the 3D scene after the edit: ' + cur.prompt;
+      before.alt = mode === 'source' ? 'Render of the original 3D scene' : 'DreamCatalyst result for the same edit';
+      tagLeft.textContent = mode === 'source' ? 'Source' : 'DreamCatalyst';
+      prompt.textContent = cur.prompt;
+      fit();
+    }
+
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+        cur = c.dataset; show();
+      });
+    });
+    modes.forEach(function (m) {
+      m.addEventListener('click', function () {
+        modes.forEach(function (o) { o.setAttribute('aria-checked', String(o === m)); });
+        mode = m.dataset.mode; show();
+      });
+    });
+    slider.addEventListener('input', function () { userMoved = true; setPos(slider.value); });
+    window.addEventListener('resize', fit);
+    fit();
+
+    // Warm the cache for the other edits once the page has settled.
+    window.addEventListener('load', function () {
+      chips.forEach(function (c) { ['ours', 'source', 'baseline'].forEach(function (r) { new Image().src = src(c.dataset.id, r); }); });
+    });
+
+    // One opening move: sweep from the original to the edit, then rest halfway.
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      setPos(96);
+      var start = null, from = 96, to = 50, dur = 1300;
+      var go = function () {
+        requestAnimationFrame(function step(t) {
+          if (userMoved) return;
+          if (start === null) start = t;
+          var k = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - k, 3);
+          setPos(from + (to - from) * e);
+          if (k < 1) requestAnimationFrame(step);
+        });
+      };
+      if (after.complete) setTimeout(go, 350); else after.addEventListener('load', function () { setTimeout(go, 350); });
+    }
+  })();
+</script>
+</body>
+</html>
