@@ -303,24 +303,72 @@
         </div>
       </article>
 
-      <div class="pair">
-        <article>
-          <h3>paperscout</h3>
-          <p class="byline">Open source, 2026</p>
-          <p>A research reading assistant built for Claude Code. It finds papers through the arXiv, Semantic Scholar and OpenAlex APIs, explains why each one matters to your project, and proposes what to read first and how deeply. A Claude judge subagent and computed criteria give each paper a score from 1 to 100, and an evaluation harness checks the rankings against my own labels.</p>
-          <p class="cmds" aria-label="Commands"><code>/discover</code> <code>/recent</code> <code>/trends</code> <code>/authors</code> <code>/rank</code> <code>/reading-plan</code></p>
-          <ul class="links"><li><a href="https://github.com/ArthurgLeonida/paperscout">Code</a></li></ul>
-        </article>
-        <article>
+      <article class="job job-distil">
+        <div>
           <h3>Compressing DistilBERT</h3>
-          <p class="byline">Graduate course project, UFSC, 2025</p>
-          <p>My first larger AI project. I fine-tuned DistilBERT for question answering on SQuAD v2.0 and compared post-training quantization, quantization-aware training and pruning on answer quality, size and throughput. Post-training quantization made the model 48% smaller for 6.78 F1 points.</p>
+          <p class="byline">Graduate course project, UFSC, 2025. Paper revised in 2026.</p>
+          <p>My first larger AI project. I fine-tuned DistilBERT for question answering on SQuAD 2.0 and compressed it three ways. Quantization cut the checkpoint from 253 to 132&nbsp;MB. Splitting the scores by question type showed what overall F1 hid: every method changed how often the model answers or abstains, and not all in the same direction.</p>
           <ul class="links">
-            <li><a href="https://github.com/ArthurgLeonida/AI_QuantizationAndPruning/releases/download/v4.0/QuantizationAndPruning_Paper.pdf">Report</a></li>
+            <li><a href="https://github.com/ArthurgLeonida/AI_QuantizationAndPruning/blob/main/paper/QuantizationAndPruning_Paper.pdf">Read the paper</a></li>
             <li><a href="https://github.com/ArthurgLeonida/AI_QuantizationAndPruning">Code</a></li>
           </ul>
-        </article>
-      </div>
+        </div>
+        <figure class="shift">
+          <ul class="shift-key" aria-hidden="true">
+            <li><i class="k-ans"></i>Answerable questions</li>
+            <li><i class="k-no"></i>Unanswerable questions</li>
+          </ul>
+          <div class="shift-group">
+            <p class="shift-name">Post-training quantization <span>&minus;6.8 overall</span></p>
+            <div class="shift-track"><div class="bar ans" style="--v: 2.28" tabindex="0" role="img" aria-label="Answerable questions: plus 2.3 points, F1 65.0 to 67.3" data-tip="F1 65.0 → 67.3"><b>+2.3</b></div></div>
+            <div class="shift-track"><div class="bar no neg" style="--v: 15.81" tabindex="0" role="img" aria-label="Unanswerable questions: minus 15.8 points, F1 64.0 to 48.2" data-tip="F1 64.0 → 48.2"><b>&minus;15.8</b></div></div>
+          </div>
+          <div class="shift-group">
+            <p class="shift-name">Quantization-aware training <span>&minus;1.9 overall</span></p>
+            <div class="shift-track"><div class="bar ans neg" style="--v: 20.62" tabindex="0" role="img" aria-label="Answerable questions: minus 20.6 points, F1 65.0 to 44.4" data-tip="F1 65.0 → 44.4"><b>&minus;20.6</b></div></div>
+            <div class="shift-track"><div class="bar no" style="--v: 16.80" tabindex="0" role="img" aria-label="Unanswerable questions: plus 16.8 points, F1 64.0 to 80.8" data-tip="F1 64.0 → 80.8"><b>+16.8</b></div></div>
+          </div>
+          <div class="shift-group">
+            <p class="shift-name">Pruning 20% of weights <span>&minus;0.6 overall</span></p>
+            <div class="shift-track"><div class="bar ans" style="--v: 3.40" tabindex="0" role="img" aria-label="Answerable questions: plus 3.4 points, F1 65.0 to 68.4" data-tip="F1 65.0 → 68.4"><b>+3.4</b></div></div>
+            <div class="shift-track"><div class="bar no neg" style="--v: 4.61" tabindex="0" role="img" aria-label="Unanswerable questions: minus 4.6 points, F1 64.0 to 59.4" data-tip="F1 64.0 → 59.4"><b>&minus;4.6</b></div></div>
+          </div>
+          <figcaption>Change in F1 against the uncompressed model, in points. Bars right of the line scored higher. One run per method.</figcaption>
+        </figure>
+      </article>
+
+      <article class="job job-scout">
+        <figure class="term">
+          <div class="term-win">
+            <p class="term-cmd"><span aria-hidden="true">&gt;</span> /discover</p>
+            <p class="term-sum">20 papers shortlisted from 121 ranked: 14 P1 and 6 P2. 4 are already in your local folders.</p>
+            <ol class="term-list">
+              <li><b>81</b><i>P1</i><span>Look Before You Edit: Attention-Guided Camera Placement and Multi-View Alignment for 3D Gaussian Splatting Editing</span><em>deep</em></li>
+              <li><b>71</b><i>P1</i><span>3D-Consistent Multi-View Editing by Correspondence Guidance</span><em>substantive</em></li>
+              <li><b>68</b><i>P1</i><span>GaussianEditor: Swift and Controllable 3D Editing with Gaussian Splatting</span><em>substantive</em></li>
+              <li><b>68</b><i>P1</i><span>View Matters: Keyframe-Guided Text-Driven 3D Gaussian Editing</span><em>substantive</em></li>
+              <li><b>67</b><i>P1</i><span>DreamEditor: Text-Driven 3D Scene Editing with Neural Fields</span><em>deep</em></li>
+            </ol>
+            <p class="term-head">#1 Look Before You Edit: score 81/100</p>
+            <dl class="term-why">
+              <div><dt>Relevance</dt><dd><b>93</b> Claude judge: &ldquo;matches the localization and consistency target closely.&rdquo;</dd></div>
+              <div><dt>Usefulness</dt><dd><b>88</b> Claude judge: &ldquo;Code availability is unknown.&rdquo;</dd></div>
+              <div><dt>Recency</dt><dd><b>66</b> computed: published 108 days ago</dd></div>
+              <div><dt>Seed papers</dt><dd><b>39</b> computed: medium text similarity</dd></div>
+            </dl>
+            <p class="term-next">Next: deep study of the method, ablations and limitations; consider reproducing.</p>
+          </div>
+          <figcaption>Shortened from a real run on my thesis profile in November 2026. The score orders a reading list; it does not grade a paper&rsquo;s quality.</figcaption>
+        </figure>
+        <div>
+          <h3>paperscout</h3>
+          <p class="byline">Open source, 2026</p>
+          <p>A research reading assistant built for Claude Code. Its <code>/setup</code> command reads my CV, papers and project once and writes a private research profile. It searches arXiv or Semantic Scholar, with citation counts from OpenAlex, and three Claude judge subagents plus three computed criteria score each paper from 1 to 100 against that profile, each with its reason.</p>
+          <p>It suggests what to read first and how deeply, and an evaluation harness compares its ranking with simple baselines on relevance labels a person provides.</p>
+          <p class="cmds" aria-label="Commands"><code>/discover</code> <code>/recent</code> <code>/trends</code> <code>/authors</code> <code>/rank</code> <code>/reading-plan</code></p>
+          <ul class="links"><li><a href="https://github.com/ArthurgLeonida/paperscout">Code</a></li></ul>
+        </div>
+      </article>
     </div>
   </section>
 

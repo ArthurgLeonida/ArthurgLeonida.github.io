@@ -210,6 +210,8 @@ p { margin: 0 0 12px; }
 .job { display: grid; gap: 40px; align-items: center; padding: 8px 0 56px; }
 .job-upstart { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 .job-rt { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); }
+.job-distil { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.job-scout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-bottom: 24px; }
 .job .facts { padding-left: 18px; margin: 0 0 12px; }
 .job .facts li { margin-bottom: 8px; }
 .diagram { margin: 0; background: var(--canvas); border-radius: 20px; padding: 16px; }
@@ -225,10 +227,70 @@ p { margin: 0 0 12px; }
   border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg);
 }
 
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-bottom: 24px; }
-.pair article { max-width: var(--measure); }
 .cmds { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
 .cmds code { font-size: 0.85rem; padding: 3px 8px; border-radius: 6px; background: var(--canvas); color: var(--ink); }
+
+/* DistilBERT row: change in F1 by question type, diverging from zero.
+   Series colours validated for CVD separation on both surfaces; every bar
+   carries its value as text, so colour never carries a number alone. */
+.shift { --ans: #257de0; --no: #f47230; --range: 28; margin: 0; background: var(--canvas); border-radius: 20px; padding: 18px 20px 16px; }
+@media (prefers-color-scheme: dark) { .shift { --ans: #338ced; --no: #e76624; } }
+.shift-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 0.84rem; color: var(--muted); }
+.shift-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.shift-key .k-ans { background: var(--ans); }
+.shift-key .k-no { background: var(--no); }
+.shift-group { padding: 8px 0 2px; }
+.shift-name { font-size: 0.88rem; font-weight: 600; margin: 0 0 4px; }
+.shift-name span { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.shift-track { position: relative; height: 16px; margin: 2px 0; }
+.shift-track::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+.shift .bar { position: absolute; top: 2px; left: 50%; height: 12px; width: calc(var(--v) / var(--range) * 50%); background: var(--c); border-radius: 0 4px 4px 0; }
+.shift .bar.neg { left: auto; right: 50%; border-radius: 4px 0 0 4px; }
+.shift .bar.ans { --c: var(--ans); }
+.shift .bar.no { --c: var(--no); }
+.shift .bar::before { content: ""; position: absolute; inset: -6px -4px; }
+.shift .bar b { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); font-size: 0.8rem; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--ink); }
+.shift .bar.neg b { left: auto; right: calc(100% + 6px); }
+.shift .bar::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 2;
+  padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--paper);
+  font-size: 0.78rem; white-space: nowrap; opacity: 0; pointer-events: none;
+}
+.shift .bar.neg::after { left: auto; right: 0; }
+.shift .bar:hover, .shift .bar:focus-visible { filter: brightness(1.12); }
+.shift .bar:hover::after, .shift .bar:focus-visible::after { opacity: 1; }
+.shift figcaption { color: var(--muted); font-size: 0.84rem; margin-top: 10px; }
+@media (forced-colors: active) {
+  .shift .bar.ans, .shift-key .k-ans { background: CanvasText; }
+  .shift .bar.no, .shift-key .k-no { background: GrayText; }
+}
+
+/* paperscout row: a shortened real /discover run, set like terminal output. */
+.job-scout p:not(.cmds) code { font-size: 0.88em; padding: 1px 6px; border-radius: 5px; background: var(--canvas); }
+.term { margin: 0; }
+.term-win {
+  background: var(--canvas); border-radius: 20px; padding: 18px 20px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.78rem; line-height: 1.5; color: var(--ink);
+}
+.term-win p { margin: 0 0 8px; }
+.term-cmd { font-weight: 700; }
+.term-cmd span { color: var(--accent); }
+.term-sum, .term-next { color: var(--muted); }
+.term-next { margin-bottom: 0 !important; }
+.term-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.term-list li { display: grid; grid-template-columns: 2.4ch 2.4ch minmax(0, 1fr) auto; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); }
+.term-list li:last-child { border-bottom: 1px solid var(--line); }
+.term-list b { font-weight: 700; }
+.term-list i { font-style: normal; color: var(--accent); }
+.term-list span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.term-list em { font-style: normal; color: var(--muted); }
+.term-head { font-weight: 700; }
+.term-why { margin: 0 0 8px; }
+.term-why div { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 10px; padding: 1px 0; }
+.term-why dt { color: var(--muted); }
+.term-why dd { margin: 0; }
+.term-why b { margin-right: 4px; }
 
 /* path (timeline) */
 .timeline { list-style: none; margin: 0; padding: 0; max-width: 820px; }
@@ -263,8 +325,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 32px 48px; }
   .stage { height: 400px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .results, .job-upstart, .job-rt, .pair, .about, .side-research { grid-template-columns: 1fr; }
+  .results, .job-upstart, .job-rt, .job-distil, .job-scout, .about, .side-research { grid-template-columns: 1fr; }
   .job-rt figure { order: -1; }
+  .job-scout figure { order: 1; }
   .side-research svg { max-width: 420px; }
   .about .turn { max-width: 300px; }
 }
@@ -285,6 +348,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .timeline .ev { padding-left: 0; }
   .timeline .ev::before { left: -22px; top: -22px; }
   .toolbox div { grid-template-columns: 1fr; gap: 2px; }
+  .term-list li { grid-template-columns: 2.4ch 2.4ch minmax(0, 1fr); }
+  .term-list em { display: none; }
 }
 
 @media print {
